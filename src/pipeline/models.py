@@ -8,3 +8,4 @@ class Question(BaseModel):
 class Answer(BaseModel):
     question: str
     text: str
+    retries: int = Field(default=0, ge=0)
