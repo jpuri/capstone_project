@@ -2,8 +2,11 @@ import os, sys, asyncio
 import httpx
 
 from openai import AsyncOpenAI
+from pathlib import Path
 
-from models import Answer, Question
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+
+from model import Answer, Question
 from settings import settings
 from logging_config import get_logger
 
@@ -56,5 +59,7 @@ async def run_in_batches(
 #         sys.exit(1)
 #     question1 = sys.argv[1]
 #     question2 = sys.argv[2]
-#     answer = asyncio.run(run_in_batches([Question(text=question1), Question(text=question2)], 1))
+#     answer = asyncio.run(
+#         run_in_batches([Question(text=question1), Question(text=question2)], 1)
+#     )
 #     print(answer)

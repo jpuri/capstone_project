@@ -4,7 +4,6 @@ import logging
 
 from pathlib import Path
 
-
 class JsonFormater(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         return json.dumps(
