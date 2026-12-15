@@ -4,6 +4,7 @@ import logging
 
 from pathlib import Path
 
+
 class JsonFormater(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
         return json.dumps(
@@ -23,7 +24,7 @@ def get_logger(
     log.setLevel(logging.INFO)
 
     if log.handlers:
-        return logger
+        return log
 
     Path(log_path).parent.mkdir(parents=True, exist_ok=True)
 

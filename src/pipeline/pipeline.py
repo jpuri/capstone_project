@@ -4,11 +4,11 @@ import httpx
 from openai import AsyncOpenAI
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parents[2]))
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from model import Answer, Question
-from settings import settings
-from logging_config import get_logger
+from utils import get_logger
+from .settings import settings
 
 log = get_logger()
 
