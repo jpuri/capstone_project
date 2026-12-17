@@ -1,3 +1,14 @@
+"""api/main.py - api endpoints.
+
+Run with:
+    uvicorn src.api.main:app --reload --port 8000
+
+Hit with curl:
+    curl -X POST http://localhost:8000/ask \
+         -H "Content-Type: application/json" \
+         -d '{"text": "What is RAG?"}'
+"""
+
 import sys, asyncio
 
 from fastapi import FastAPI
