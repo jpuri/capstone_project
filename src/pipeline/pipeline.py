@@ -38,7 +38,7 @@ async def ask_llm_with_retries(question: Question, retries: int = 3) -> Answer:
             if attempt == retries - 1:
                 raise
             log.warning(f"Retry {attempt} for question: {question.text} {exc}")
-            asyncio.sleep(2**attempt)
+            await asyncio.sleep(2**attempt)
     raise RuntimeError("unrecheable")
 
 

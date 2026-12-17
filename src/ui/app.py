@@ -25,10 +25,7 @@ if submitted and question:
     answer = ""
     try:
         with requests.post(
-            API_URL,
-            json={"text": question},
-            stream=True,
-            timeout=60
+            API_URL, json={"text": question}, stream=True, timeout=60
         ) as response:
             response.raise_for_status()
             for chunk in response.iter_content(decode_unicode=True):
